@@ -42,6 +42,12 @@ jobs:
       - name: Compilar Typescript con esbuild
         run: node scripts/build_k6.mjs
 
+      - name: Imprimir variables de Entorno
+        run: |
+          echo "BASE_URL=$BASE_URL"
+          echo "TEST_USER_EMAIL=$TEST_USER_EMAIL"
+          echo "TEST_USER_PASSWORD=$TEST_USER_PASSWORD"
+
       - name: Ejecutar smoke test
         run: |
           k6 run dist/smoke-test.js -e BASE_URL=$BASE_URL -e TEST_USER_EMAIL=$TEST_USER_EMAIL -e TEST_USER_PASSWORD=$TEST_USER_PASSWORD --summary-export=reports/smoke-test.json
