@@ -12,10 +12,11 @@ jobs:
     name: "k6 smoke test"
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      BASE_URL: ${{ secrets.BASE_URL }}
-      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
-      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+    environment: staging
+    # env:
+    #   BASE_URL: ${{ secrets.BASE_URL }}
+    #   TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+    #   TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
 
 
     steps:
