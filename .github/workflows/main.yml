@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     environment: staging
-    # env:
-    #   BASE_URL: ${{ secrets.BASE_URL }}
-    #   TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
-    #   TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      TEST_USER_EMAIL: ${{ vars.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ vars.TEST_USER_PASSWORD }}
 
 
     steps:
